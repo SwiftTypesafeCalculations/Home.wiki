@@ -1,1 +1,2 @@
-Welcome to the Home wiki!
+## Proposal sketches
+[Compile-time parameters](compile-time parameters)
