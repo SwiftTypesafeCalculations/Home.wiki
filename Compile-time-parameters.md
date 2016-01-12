@@ -7,8 +7,8 @@
 
 ## Introduction
 
-Generics are often described as "simplified templates":
-They are not as powerful, but therefore also not as complicated and possibly dangerous.
+Generics are often seen as "simplified templates":
+They are not as powerful, but have the benefit of being less complicated and dangerous.
 The feature illustrated here should not only make Swift more powerful, but also safer by adding basic datatypes like fixed-size arrays.
 
 ## Motivation
@@ -27,7 +27,16 @@ The basic idea is quite simple:
 We just need a way to tell the compile that there are some parameters that have impact on their type.
 On possible syntax would be
 ```
-struct Matrix<T: FloatLiteralConvertible, let rows: UInt, let columns: UInt> {
+struct Matrix<T: ScalarType, let rows: UInt, let columns: UInt> {
+...
+subscript(row: UInt, column: UInt) -> T {
+    set(value) {
+        if row < rows && column < columns {
+            // set the entry
+        } else {
+            // out of bounds - that is not allowed
+        }
+    }
 ...
 }
 ```
@@ -38,9 +47,11 @@ In addition to type parameters, we introduce constants that are defined in a sim
 
 `let ` [identifier]`:` [type]
 
-Although integer-type parameters are most likely the only ones with a broad use case, any type implementing one of the `...LiteralCovertible` protocols could be used; maybe enums could make sense as well.
+Although integer-type parameters are most likely the only ones with a broad use case, any type implementing one of the `...LiteralCovertible` protocols could be used. Enums and other entities could make sense as well, but this is beyond the scope of this proposal.
 
 Unlike templates, compile-time parameters (as the name already suggests) could live inside libs, without disclosing details about their implementation.
+
+Compile-time parameters would be used like normal `let`-parameters/members.
 
 ## Impact on existing code
 
