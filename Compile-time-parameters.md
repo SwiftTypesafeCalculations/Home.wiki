@@ -65,9 +65,13 @@ The behavior should be similar to generics, so the position of each parameter in
 
 `let impulse: FloatVector<3>`
 
-#### Limitations for parameter values
+### Limitations for parameter values
 
 Although integer-type parameters are most likely the only ones with a broad use case, any type implementing one of the `...LiteralCovertible` protocols could be used. Enums and other entities could make sense as well, but this is beyond the scope of this proposal.
+
+### Possible extension: Limitations
+
+It would nice to have `where`-clauses on the parameters to disallow certain values or value-combinations.
 
 ## Impact on existing code
 
