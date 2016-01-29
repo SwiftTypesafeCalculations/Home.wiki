@@ -1,7 +1,7 @@
 # Compile-time parameters
 
 * Proposal: [SE-NNNN](https://github.com/apple/swift-evolution/blob/master/proposals/NNNN-name.md)
-* Author(s): [Swift Developer](https://github.com/swiftdev)
+* Author(s): [This is a wiki - feel free to leave you name here](https://github.com/swiftdev)
 * Status: **Awaiting review**
 * Review manager: TBD
 
@@ -20,6 +20,8 @@ There's just the problem that the compiler cannot deduce which matrices are "com
 If we had a way to tell the compiler that "rows" and "columns" have an effect on the type, errors due to dimension mismatches could be eliminated (vector math, but also the `zip`-function would benefit from this).
 
 Additionally, the proposal would make it possible to create unit systems, so that calculations are checked for matching quantities (so you cannot add a force to a velocity without causing an error).
+
+Currently, there is no elegant way to declare a C-type array of a fixed size; this is fundamental problem that could be solved with the syntax presented here.
 
 ## Proposed solution
 
@@ -47,11 +49,25 @@ In addition to type parameters, we introduce constants that are defined in a sim
 
 `let ` [identifier]`:` [type]
 
-Although integer-type parameters are most likely the only ones with a broad use case, any type implementing one of the `...LiteralCovertible` protocols could be used. Enums and other entities could make sense as well, but this is beyond the scope of this proposal.
+e.g.
+
+`struct FloatVector<let dimensions: UInt>...`
 
 Unlike templates, compile-time parameters (as the name already suggests) could live inside libs, without disclosing details about their implementation.
 
-Compile-time parameters would be used like normal `let`-parameters/members.
+From the inside of the parametrized object, compile-time parameters would be used like normal `let`-parameters/members.
+
+#### Instantiation
+
+The behavior should be similar to generics, so the position of each parameter in the list is fixed. To make things clearer, I suggest to accept (optional) labels, so that the two following statements are valid:
+
+`let force: FloatVector<dimensions: 3>`
+
+`let impulse: FloatVector<3>`
+
+#### Limitations for parameter values
+
+Although integer-type parameters are most likely the only ones with a broad use case, any type implementing one of the `...LiteralCovertible` protocols could be used. Enums and other entities could make sense as well, but this is beyond the scope of this proposal.
 
 ## Impact on existing code
 
@@ -59,6 +75,7 @@ None, it's a new feature that does not affect existing code; but it might be a g
 
 `struct Array<type T>...`
 
+There have also been wishes for labeled type parameters, so as far as I can see, those could be allowed, too.
 
 ## Alternatives considered
 
@@ -66,6 +83,8 @@ None, it's a new feature that does not affect existing code; but it might be a g
 
 It would be possible to keep the parameters in the initializer (or function) and mark them with a keyword:
 `init(static dimensions: Int) {...`
+
+Especially for types, this would be cumbersome, as you can have many initializers.
 
 #### Different kind of braces
 
@@ -75,3 +94,10 @@ Instead of grouping value parameters with type parameters, they could be separat
 #### Macros and preprocessors
 
 It is possible to generate distinct types using macros - but as there is no build-in support for those, this is quite cumbersome.
+
+#### Tuples
+
+There has been a discussion about a shorthand to declare tuples with a fixed number of arguments.
+
+This solution would have the benefit of automatic compatibility with C-structs - but the downside of not having the power of Swift structs (and classes):
+Tuples can't have methods, and this is a major drawback.
