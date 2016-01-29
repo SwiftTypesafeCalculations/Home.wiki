@@ -105,6 +105,8 @@ or
 The benefit would be that `let` isn't needed anymore, but as compile-time parameters are very similar to generics, it would be nice to resemble that in the syntax.
 Especially the square-braces have a very different, established meaning (array subscript), so I'd strongly advice not to consider them.
 
+Normal parenthesis don't have that problem at the declaration site, but lack an obvious instantiation syntax that doesn't collide with init parameters.
+
 #### Separate types
 
 The current "solution" is declaring a type for every case you want to cover.
