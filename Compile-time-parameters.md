@@ -17,7 +17,7 @@ Right now, we can have something like
 `let m = Matrix(rows: 3, columns: 4)`
 easily.
 There's just the problem that the compiler cannot deduce which matrices are "compatible", as there is only one Matrix-type.
-If we had a way to tell the compiler that "rows" and "columns" have an effect on the type, errors due to dimension mismatches could be eliminated (vector math, but also the `zip`-function would benefit from this).
+If we had a way to tell the compiler that "rows" and "columns" have an effect on the type, errors due to dimension mismatches could be eliminated (vector math, but also functions like `zip` would benefit from this).
 
 Additionally, the proposal would make it possible to create unit systems, so that calculations are checked for matching quantities (so you cannot add a force to a velocity without causing an error).
 
@@ -75,13 +75,17 @@ It would nice to have `where`-clauses on the parameters to disallow certain valu
 
 ## Impact on existing code
 
-None, it's a new feature that does not affect existing code; but it might be a good idea to change the generics syntax as well:
-
-`struct Array<type T>...`
-
+None, it's a new feature that does not affect existing code - but it might be a good opportunity to change the generics syntax as well:
 There have also been wishes for labeled type parameters, so as far as I can see, those could be allowed, too.
 
+To increase consistency, the generics-syntax could be changed (`struct Array<type T>...` or `struct Array<T: type where ...>`), but that is not coupled with this proposal.
+
 ## Alternatives considered
+
+Actually, the `let`-syntax is not my preferred choice - but there is a collision with generics, and relying on capitalization to distinguish `MyClass<size: Int>` and `MyClass<V: UIView>` seems strange.
+It could still be possible to drop `let` without confusing the compiler, but I'm concerned about confusing the user:
+
+It makes no sense to declare a generic parameter that is restricted to a subtype of something that is final, but that isn't obvious to a human reader.
 
 #### Marked parameters
 
@@ -93,7 +97,21 @@ Especially for types, this would be cumbersome, as you can have many initializer
 #### Different kind of braces
 
 Instead of grouping value parameters with type parameters, they could be separated:
+
 `class Test[Size: Int]<T>`
+or
+`class Test(size: Int)<T>`
+
+The benefit would be that `let` isn't needed anymore, but as compile-time parameters are very similar to generics, it would be nice to resemble that in the syntax.
+Especially the square-braces have a very different, established meaning (array subscript), so I'd strongly advice not to consider them.
+
+#### Separate types
+
+The current "solution" is declaring a type for every case you want to cover.
+
+This approach works good enough in simple situations (e.g. `Vector4`), but it scales badly:
+
+It is tedious to declare new variants, and the only way to express their tight resemblance is a coherent naming scheme that isn't enforced.
 
 #### Macros and preprocessors
 
