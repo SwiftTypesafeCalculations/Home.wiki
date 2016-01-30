@@ -75,10 +75,10 @@ It would nice to have `where`-clauses on the parameters to disallow certain valu
 
 ## Impact on existing code
 
-None, it's a new feature that does not affect existing code - but it might be a good opportunity to change the generics syntax as well:
-There have also been wishes for labeled type parameters, so as far as I can see, those could be allowed, too.
+None, it's a new feature that does not affect existing code - but it might be a good opportunity to improve the generics syntax as well:
+There have also been wishes for labeled type parameters, and as far as I can see, those should be allowed, too.
 
-To increase consistency, the generics-syntax could be changed (`struct Array<type T>...` or `struct Array<T: type where ...>`), but that is not coupled with this proposal.
+To further increase consistency, the generics-syntax could be changed (`struct Array<type T>...` or `struct Array<T: type where ...>`), but that is not coupled with this proposal.
 
 ## Alternatives considered
 
