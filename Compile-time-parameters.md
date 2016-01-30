@@ -21,7 +21,7 @@ If we had a way to tell the compiler that "rows" and "columns" have an effect on
 
 Additionally, the proposal would make it possible to create unit systems, so that calculations are checked for matching quantities (so you cannot add a force to a velocity without causing an error).
 
-Currently, there is no elegant way to declare a C-type array of a fixed size; this is fundamental problem that could be solved with the syntax presented here.
+Currently, there is no elegant way to declare a C-type array of a fixed size; this is a fundamental problem that could be solved with the syntax presented here.
 
 ## Proposed solution
 
@@ -121,7 +121,9 @@ It is possible to generate distinct types using macros - but as there is no buil
 
 #### Tuples
 
-There has been a discussion about a shorthand to declare tuples with a fixed number of arguments.
+There has been a discussion about a shorthand to declare tuples with a fixed number of elements.
 
 This solution would have the benefit of automatic compatibility with C-structs - but the downside of not having the power of Swift structs (and classes):
 Tuples can't have methods, and this is a major drawback.
+
+So, the tuple-extension is no real alternative, but both ideas would fit together without redundancy. 
